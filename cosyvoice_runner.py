@@ -20,11 +20,11 @@ def main():
     with open(req_path, "r", encoding="utf-8") as f:
         req = json.load(f)
 
-    tts_text = req.get("input", "").strip()
+    tts_text = (req.get("input") or "").strip()
     prompt_speech = req.get("prompt_audio_path")
-    prompt_text = req.get("prompt_text", "").strip()
-    instruct_text = req.get("instruct_text", "").strip()
-    speed = float(req.get("speed", 1.0))
+    prompt_text = (req.get("prompt_text") or "").strip()
+    instruct_text = (req.get("instruct_text") or req.get("instruct") or "").strip()
+    speed = float(req.get("speed") or 1.0)
 
     voice_ref_name = req.get("voice")
     refs_dir = "/mnt/nvme_scratch/animation_pipeline/voice_refs"
