@@ -66,8 +66,17 @@ class CosyVoiceFrontEnd:
             try:
                 from wetext import Normalizer as ZhNormalizer
                 from wetext import Normalizer as EnNormalizer
-                self.zh_tn_model = ZhNormalizer(remove_erhua=False)
-                self.en_tn_model = EnNormalizer()
+                wetext_dir = os.path.expanduser('~/.cache/modelscope/hub/pengzhendong/wetext')
+                zh_tagger = os.path.join(wetext_dir, 'zh/tn/tagger.fst')
+                zh_verb = os.path.join(wetext_dir, 'zh/tn/verbalizer.fst')
+                en_tagger = os.path.join(wetext_dir, 'en/tn/tagger.fst')
+                en_verb = os.path.join(wetext_dir, 'en/tn/verbalizer.fst')
+                if os.path.exists(zh_tagger) and os.path.exists(en_tagger):
+                    self.zh_tn_model = ZhNormalizer(tagger_path=zh_tagger, verbalizer_path=zh_verb, lang='zh')
+                    self.en_tn_model = EnNormalizer(tagger_path=en_tagger, verbalizer_path=en_verb, lang='en')
+                else:
+                    self.zh_tn_model = ZhNormalizer(remove_erhua=False)
+                    self.en_tn_model = EnNormalizer()
                 self.text_frontend = 'wetext'
                 logging.info('use wetext frontend')
             except:
